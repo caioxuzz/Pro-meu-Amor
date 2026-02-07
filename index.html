@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pra Pitutinha 💖</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body {
+      background: linear-gradient(180deg, #000000, #1a0010);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    section { padding: 80px 20px; text-align: center; position: relative; z-index: 2; }
+
+    h1, h2 { color: #ff4f9a; margin-bottom: 20px; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, #2a0018, #000);
+      animation: fadeIn 2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 { font-size: 3em; animation: float 3s ease-in-out infinite; }
+    .hero p { max-width: 500px; font-size: 1.2em; margin-bottom: 30px; }
+
+    button {
+      background: #ff4f9a;
+      border: none;
+      padding: 15px 35px;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      color: #000;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #ff80b7;
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #ff4f9a;
+    }
+
+    /* Corações */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,79,154,0.6);
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10%) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(110vh) scale(1.3); opacity: 0; }
+    }
+
+    .carousel {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding: 20px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .carousel img {
+      width: 250px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 20px;
+      scroll-snap-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .carousel img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(255,79,154,0.9);
+    }
+
+    .carousel img:hover { transform: scale(1.05); }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(255,79,154,0.8);
+    }
+
+    .gallery img:hover { transform: scale(1.05); }
+
+    .music-card, .message-card {
+      background: rgba(255,79,154,0.1);
+      border: 1px solid #ff4f9a;
+      padding: 20px;
+      border-radius: 20px;
+      margin: 15px auto;
+      max-width: 500px;
+      animation: fadeUp 1s ease;
+      transition: all 0.3s ease;
+    }
+
+    .message-card:hover {
+      background: rgba(255,79,154,0.2);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255,79,154,0.8);
+    }
+
+    iframe { border-radius: 15px; max-width: 100%; }
+
+    .video-container iframe { width: 100%; height: 250px; }
+
+    footer {
+      padding: 40px;
+      text-align: center;
+      font-size: 0.9em;
+      color: #aaa;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px);} to { opacity:1; transform: translateY(0);} }
+    @keyframes float { 0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);} }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const heartsContainer = document.getElementById('hearts');
+    const messages = [
+      'Eu te amo 💖',
+      'Pra sempre nós 💞',
+      'Você é meu tudo ✨',
+      'Minha Pitutinha 🥹',
+      'Amor da minha vida ❤️',
+      'Meu lugar é você 🌸'
+    ];
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 6 + Math.random() * 6 + 's';
+      heart.style.fontSize = 14 + Math.random() * 18 + 'px';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 12000);
+    }
+
+    function createMessage() {
+      const msg = document.createElement('div');
+      msg.classList.add('heart');
+      msg.innerHTML = messages[Math.floor(Math.random() * messages.length)];
+      msg.style.left = Math.random() * 100 + 'vw';
+      msg.style.animationDuration = 10 + Math.random() * 10 + 's';
+      msg.style.fontSize = 12 + Math.random() * 10 + 'px';
+      msg.style.color = 'rgba(255,79,154,0.5)';
+      heartsContainer.appendChild(msg);
+      setTimeout(() => msg.remove(), 20000);
+    }
+
+    setInterval(createHeart, 600);
+    setInterval(createMessage, 2000);
+  </script>
+  
+
+  <section class="hero">
+    <h1>Pra Pitutinha 💖</h1>
+    <p>Esse site é só nosso. Um cantinho feito com amor, memórias e tudo que sinto por você.</p>
+    <button onclick="document.getElementById('destaques').scrollIntoView({behavior:'smooth'})">Começar nossa história</button>
+  </section>
+
+  <section id="destaques">
+    <h2>Nossos Destaques 📸</h2>
+    <div class="carousel">
+      <img src="foto1.jpeg">
+      <img src="foto2.jpeg">
+      <img src="foto3.jpeg">
+      <img src="foto4.jpeg">
+      <img src="foto5.jpeg">
+      <img src="foto6.jpeg">
+      <img src="foto7.jpeg">
+    </div>
+  </section>
+
+  <section>
+    <h2>Nosso Álbum 💕</h2>
+    <div class="gallery">
+      <img src="foto8.jpeg"><img src="foto9.jpeg"><img src="foto10.jpeg"><img src="foto11.jpeg"><img src="foto12.jpeg">
+      <img src="foto13.jpeg"><img src="foto14.jpeg"><img src="foto15.jpeg"><img src="foto16.jpeg"><img src="foto17.jpeg">
+    </div>
+  </section>
+
+  <section>
+    <h2>Músicas que eu dediquei 🎵</h2>
+
+    <div class="music-card">
+      🎶 Música 1
+      <iframe width="100%" height="80" src="https://www.youtube.com/embed/dhSmvKoK2ak"
+        title="Música 1" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="music-card">
+      🎶 Música 2
+      <iframe width="100%" height="80" src="https://www.youtube.com/embed/xlJ69RJpYn4"
+        title="Música 2" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section>
+    <h2>Minhas Mensagens 💌</h2>
+    <div class="message-card">O melhor do meu dia é sempre quando penso em você.</div>
+    <div class="message-card">Tudo em você me faz querer um pra sempre.</div>
+    <div class="message-card">Não preciso de muito, só de você comigo.</div>
+    <div class="message-card">Te amar é fácil demais.</div>
+    <div class="message-card">Sou abençoado demais em ter a mulher mais linda do mundo ao meu lado.</div>
+  </section>
+
+  <section>
+    <h2>Nossos Vídeos 🎥</h2>
+    <div class="video-container">
+      <video controls loop>
+        <source src="video1.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo.
+      </video>
+      <video controls loop>
+        <source src="video2.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo.
+      </video>
+    </div>
+  </section>
+
+  <footer>
+    Feito com todo meu amor ❤️
+  </footer>
+
+</body>
+</html>
